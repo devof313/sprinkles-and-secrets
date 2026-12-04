@@ -1,0 +1,20 @@
+rules_version = '2';
+// Everyone can see the table. Each guest (an anonymous sign-in kept in their
+// browser) can only create, change or withdraw their own reply.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rsvps/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'item', 'sticker', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+        && request.resource.data.item is string && request.resource.data.item.size() > 0 && request.resource.data.item.size() <= 60
+        && request.resource.data.sticker is string && request.resource.data.sticker.size() <= 30
+        && request.resource.data.createdAt is int;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

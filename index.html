@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprinkles &amp; Secrets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,100,1;1,9..144,400..800,100,1&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, whimsical: a storybook holiday bake share with a secret in the oven
+   IDEA a hand-doodled bakery window: garland strung across the top, sprinkles everywhere, notes scribbled in the margins
+   PICTURE a full-width doodled garland of swinging stars and baubles; on the table page, the stickers sit on hand-drawn shelves
+   COLOUR cranberry ground, cream doodles and text, mint, butter and pink as candy accents
+   TYPE Fraunces soft and wonky for display and text, Caveat for handwritten notes
+   LAYOUT three pages, each one screen: garland, title, circled details, a wobbly button; phone stacks the details */
+:root{color-scheme:dark;--berry:#9e1b32;--berry2:#86142a;--cream:#fff3e0;--cream2:#f6dcc4;--mint:#8fd3bd;--butter:#ffd166;--pink:#f7a8b8;--deep:#6e0f22}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--berry)}
+body{margin:0;min-height:100svh;color:var(--cream);font:400 18px/1.55 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;overflow-x:clip;
+  background:var(--berry)}
+.page{position:relative;display:none;min-height:100svh;flex-direction:column;align-items:center;text-align:center;padding:0 max(5vw,18px) clamp(120px,19vh,200px)}
+.page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(130px,20vh,210px);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg stroke-linecap='round' stroke-width='5' opacity='.6'%3E%3Cpath d='M20 30l12 -6' stroke='%23fff3e0'/%3E%3Cpath d='M120 18l4 13' stroke='%238fd3bd'/%3E%3Cpath d='M210 46l-11 -7' stroke='%23ffd166'/%3E%3Cpath d='M64 96l13 3' stroke='%23f7a8b8'/%3E%3Cpath d='M170 110l-6 12' stroke='%23fff3e0'/%3E%3Cpath d='M236 150l9 9' stroke='%238fd3bd'/%3E%3Cpath d='M30 178l2 13' stroke='%23ffd166'/%3E%3Cpath d='M110 200l12 -5' stroke='%23f7a8b8'/%3E%3Cpath d='M196 228l-12 2' stroke='%23fff3e0'/%3E%3Cpath d='M90 150l-5 -11' stroke='%23ffd166'/%3E%3C/g%3E%3C/svg%3E") left bottom/200px repeat;-webkit-mask:linear-gradient(transparent,#000 50%);mask:linear-gradient(transparent,#000 50%)}
+.page.on{display:flex}
+.garland{display:block;width:100vw;height:clamp(120px,19vh,180px);margin:0 calc(-1 * max(5vw,18px))}
+.swing{animation:swing 4s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.body{position:relative;z-index:1;width:100%;max-width:1080px;flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(6px,2vh,20px)}
+.page.on .body{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){.swing,.page.on .body{animation:none}}
+.hand{font:700 clamp(24px,3vw,30px)/1.1 Caveat,cursive;color:var(--butter);margin:0}
+h1,h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.02em;line-height:.95;margin:6px 0 0;color:var(--cream);text-wrap:balance}
+h1{font-size:clamp(56px,10vw,132px)}
+h2{font-size:clamp(48px,8vw,96px)}
+h1 .amp{font-family:Caveat,cursive;font-style:normal;font-weight:700;color:var(--pink);font-size:.9em;padding:0 .04em}
+.lede{font-size:clamp(18px,2vw,21px);max-width:40ch;margin:18px auto 0;color:var(--cream2)}
+.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(16px,3vw,40px);max-width:920px;width:100%;margin:clamp(26px,4.5vh,46px) auto 0}
+.spot{position:relative;padding:22px 10px 26px}
+.spot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.spot .hand{font-size:24px;color:var(--mint)}
+.spot b{display:block;font:700 clamp(22px,2.4vw,28px)/1.15 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;margin-top:2px}
+.spot span{display:block;font-size:16px;color:var(--cream2)}
+.secret{display:flex;align-items:center;justify-content:center;gap:12px;margin:clamp(18px,3vh,30px) auto 0;font:700 clamp(23px,2.6vw,28px)/1.1 Caveat,cursive;color:var(--butter)}
+.secret svg{width:46px;height:46px;flex:none}
+.btn{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin:clamp(24px,4vh,40px) auto 0;min-height:58px;padding:14px 38px;border:3px solid var(--cream);
+  border-radius:255px 18px 225px 18px/18px 225px 18px 255px;background:var(--cream);color:var(--deep);text-decoration:none;font:800 20px/1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;box-shadow:5px 6px 0 var(--deep);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:rotate(-2deg) translateY(-2px);box-shadow:7px 9px 0 var(--deep)}
+.btn:active{transform:translate(3px,4px);box-shadow:2px 2px 0 var(--deep)}
+.btn:focus-visible{outline:3px dashed var(--butter);outline-offset:6px}
+.btn:disabled{opacity:.7;cursor:wait}
+.link{appearance:none;background:none;border:0;cursor:pointer;color:var(--cream);font:700 22px/1 Caveat,cursive;text-decoration:underline wavy var(--mint) 1.5px;text-underline-offset:6px;padding:12px 8px;min-height:44px}
+.link:hover{color:var(--butter)}
+.link:focus-visible{outline:2px dashed var(--butter);outline-offset:3px}
+form{width:min(460px,100%);margin:clamp(18px,3vh,30px) auto 0;text-align:left}
+label{display:block;font:700 24px/1.1 Caveat,cursive;color:var(--mint);margin:22px 0 4px}
+input[type=text]{width:100%;min-height:56px;padding:10px 18px;border:2.5px solid var(--cream);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;background:#ffffff12;color:var(--cream);font:500 21px Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1}
+input[type=text]::placeholder{color:#fff3e080;font-style:italic}
+input[type=text]:focus{outline:none;background:#ffffff22;border-color:var(--butter)}
+.center{text-align:center}
+.status{min-height:1.5em;margin:14px 0 0;text-align:center;font:700 23px/1.2 Caveat,cursive;color:var(--butter)}
+.status.err{color:var(--pink)}
+.thanks{font:700 clamp(26px,3vw,32px)/1.1 Caveat,cursive;color:var(--butter);margin:0 0 6px}
+.tally{font:700 24px/1.2 Caveat,cursive;color:var(--mint);margin:8px 0 0}
+.shelves{width:100%;max-width:1000px;margin:clamp(14px,3vh,28px) auto 0}
+.shelf{margin-bottom:clamp(18px,3vh,30px)}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,150px));justify-content:center;gap:0 clamp(8px,2vw,22px)}
+.shelf>svg{display:block;width:100%;height:16px;margin:-6px 0 6px;overflow:visible}
+.row img{width:clamp(76px,10vw,112px);aspect-ratio:1;object-fit:contain;margin:0 auto;align-self:end;rotate:var(--r);filter:drop-shadow(3px 5px 0 #6e0f2299);transition:transform .25s}
+.row img:hover{transform:translateY(-6px) rotate(-4deg)}
+.tag{font:700 25px/1 Caveat,cursive;color:var(--cream);overflow-wrap:anywhere}
+.tag small{display:block;font:400 15px/1.25 Fraunces,Georgia,serif;font-style:italic;color:var(--cream2);margin-top:4px}
+.tag.me{color:var(--butter)}
+.empty{font:700 26px Caveat,cursive;color:var(--cream2);margin-top:20px}
+.note{font-size:15px;color:var(--cream2);margin:6px auto 0;max-width:44ch}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin-top:14px}
+@media(max-width:720px){.details{grid-template-columns:minmax(0,1fr);max-width:360px;gap:6px}.spot{padding:18px 10px 22px}}
+</style>
+</head>
+<body>
+
+<section class="page" id="p-invite" aria-labelledby="h-invite">
+  <svg class="garland" aria-hidden="true"></svg>
+  <div class="body">
+    <p class="hand">psst… you’re invited to</p>
+    <h1 id="h-invite">Sprinkles <span class="amp">&amp;</span> Secrets</h1>
+    <p class="lede">A holiday bake share for the Madaar crew. Bake something sweet, bring it to share, and stay till the very end. There’s a secret in the oven.</p>
+    <div class="details">
+      <div class="spot"><svg class="scrib" aria-hidden="true"></svg><span class="hand">when</span><b>Thursday, 10 December</b></div>
+      <div class="spot"><svg class="scrib" aria-hidden="true"></svg><span class="hand">what time</span><b>3:00 in the afternoon</b></div>
+      <div class="spot"><svg class="scrib" aria-hidden="true"></svg><span class="hand">where</span><b>Bait Al-Reem</b><span>Madaar office</span></div>
+    </div>
+    <p class="secret"><svg viewBox="0 0 46 46" id="keyhole" aria-hidden="true"></svg>a little surprise is waiting for everyone</p>
+    <div><a class="btn" href="#reply">Count me in</a></div>
+  </div>
+</section>
+
+<section class="page" id="p-reply" aria-labelledby="h-reply">
+  <svg class="garland" aria-hidden="true"></svg>
+  <div class="body">
+    <p class="hand" id="replyKicker">grab an apron</p>
+    <h2 id="h-reply">Save me a slice</h2>
+    <form id="form" autocomplete="off" novalidate>
+      <label for="f-name">Your name</label>
+      <input type="text" id="f-name" maxlength="40" placeholder="Reem">
+      <label for="f-item">What are you baking?</label>
+      <input type="text" id="f-item" maxlength="60" placeholder="Pistachio cupcakes">
+      <div class="center"><button class="btn" type="submit" id="submit">Add me to the table</button></div>
+      <p class="status" id="status" role="status"></p>
+      <div class="center"><button class="link" type="button" id="decline" hidden>I can’t make it after all</button></div>
+    </form>
+    <div class="foot"><a class="link" href="#invite">Back to the invite</a><a class="link" href="#table">Peek at the table</a></div>
+  </div>
+</section>
+
+<section class="page" id="p-table" aria-labelledby="h-table">
+  <svg class="garland" aria-hidden="true"></svg>
+  <div class="body">
+    <p class="thanks" id="thanks" hidden></p>
+    <h2 id="h-table">The Sweet Table</h2>
+    <p class="tally" id="tally">setting the table…</p>
+    <div class="shelves" id="shelves"></div>
+    <p class="empty" id="empty" hidden>The shelves are empty. Be the first baker!</p>
+    <p class="note" id="note" hidden></p>
+    <div class="foot"><a class="link" href="#reply" id="toReply">Count me in</a><a class="link" href="#invite">Back to the invite</a></div>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=n=>n.toFixed(1);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* ---------- hand-drawn doodles ---------- */
+const wobble=pts=>pts.map(([x,y],i)=>(i?'L':'M')+f(x)+' '+f(y)).join('');
+const star=r=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.48:r;d+=(i?'L':'M')+f(rr*Math.cos(a))+' '+f(rr*Math.sin(a))}return d+'Z'};
+const flake=r=>{let p='';for(let i=0;i<6;i++){const a=i*Math.PI/3,c=Math.cos(a),s=Math.sin(a);p+=`M0 0L${f(r*c)} ${f(r*s)}M${f(r*.55*c)} ${f(r*.55*s)}L${f(r*.55*c+r*.25*Math.cos(a+.8))} ${f(r*.55*s+r*.25*Math.sin(a+.8))}M${f(r*.55*c)} ${f(r*.55*s)}L${f(r*.55*c+r*.25*Math.cos(a-.8))} ${f(r*.55*s+r*.25*Math.sin(a-.8))}`}return p};
+const CANDY=['#8fd3bd','#f7a8b8','#ffd166','#fff3e0'];
+
+const drawGarland=svg=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;seed=3;
+  const top=-6,sag=Math.min(H*.32,54),N=Math.max(5,Math.round(W/120));
+  const yAt=x=>top+sag*(1-((x-W/2)/(W/2+30))**2)+18;
+  const pts=[];for(let i=0;i<=60;i++){const x=-20+(W+40)*i/60;pts.push([x,yAt(x)+(rnd()-.5)*1.6])}
+  let s=`<path d="${wobble(pts)}" fill="none" stroke="#fff3e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for(let i=0;i<N;i++){
+    const x=(i+.5)*W/N+(rnd()-.5)*20,y=yAt(x),drop=18+rnd()*Math.max(10,H-y-64),c=CANDY[i%4],k=i%3,dl=f(-rnd()*4);
+    s+=`<g class="swing" style="transform-origin:${f(x)}px ${f(y)}px;animation-delay:${dl}s;animation-duration:${f(3.2+rnd()*2)}s"><path d="M${f(x)} ${f(y)}L${f(x+(rnd()-.5)*2)} ${f(y+drop)}" stroke="#fff3e0" stroke-width="1.4"/><g transform="translate(${f(x)} ${f(y+drop)})">`;
+    if(k===0){s+=`<path d="${star(19)}" transform="translate(0 18) rotate(${f((rnd()-.5)*20)})" fill="${c}" stroke="#fff3e0" stroke-width="2" stroke-linejoin="round"/>`}
+    else if(k===1){const r=15+rnd()*5;s+=`<rect x="-5" y="0" width="10" height="7" rx="2" fill="#ffd166" stroke="#fff3e0" stroke-width="1.5"/><circle cy="${f(r+6)}" r="${f(r)}" fill="${c}" stroke="#fff3e0" stroke-width="2"/><path d="M${f(-r*.85)} ${f(r+2)}Q0 ${f(r+10)} ${f(r*.85)} ${f(r+2)}M${f(-r*.9)} ${f(r+10)}Q0 ${f(r+18)} ${f(r*.9)} ${f(r+10)}" fill="none" stroke="#9e1b32" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/><circle cx="${f(-r*.35)}" cy="${f(r)}" r="${f(r*.18)}" fill="#ffffff90"/>`}
+    else{s+=`<path d="${flake(16)}" transform="translate(0 16)" stroke="#fff3e0" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cy="16" r="3" fill="${c}"/>`}
+    s+='</g></g>';
+  }
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+};
+const scribs=[...document.querySelectorAll('.scrib')];
+const scribble=svg=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const idx=scribs.indexOf(svg);seed=11+idx*97;const cx=W/2,cy=H/2,rx=W/2-4,ry=H/2-2,ph=rnd()*6;const pts=[];for(let i=0;i<=80;i++){const t=i/80*Math.PI*2*1.12+ph,j=1+.04*Math.sin(3*t+ph)+(i/80)*.05;pts.push([cx+rx*j*Math.cos(t),cy+ry*j*Math.sin(t)])}svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=`<path d="${wobble(pts)}" fill="none" stroke="${['#ffd166','#8fd3bd','#f7a8b8'][idx%3]}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`};
+const shelfLine=(svg,w)=>{seed=(w|0)+5;const pts=[];for(let i=0;i<=30;i++)pts.push([i/30*1000,8+(rnd()-.5)*3]);svg.setAttribute('viewBox','0 0 1000 16');svg.setAttribute('preserveAspectRatio','none');svg.innerHTML=`<path d="${wobble(pts)}" fill="none" stroke="#fff3e0" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="M60 9q-4 10 4 12M940 9q4 10 -4 12" fill="none" stroke="#fff3e0" stroke-width="2" vector-effect="non-scaling-stroke"/>`};
+$('keyhole').innerHTML=`<circle cx="23" cy="23" r="20" fill="none" stroke="#ffd166" stroke-width="2.2" stroke-dasharray="5 4"/><circle cx="23" cy="18" r="5.5" fill="#ffd166"/><path d="M20 21L17.5 33H28.5L26 21Z" fill="#ffd166"/>`;
+
+/* ---------- pages ---------- */
+const PAGES=['invite','reply','table'];
+let current='';
+const show=()=>{const h=location.hash.slice(1),p=PAGES.includes(h)?h:'invite';if(p===current)return;current=p;for(const k of PAGES)$('p-'+k).classList.toggle('on',k===p);scrollTo(0,0)};
+addEventListener('hashchange',show);
+
+/* ---------- stickers ---------- */
+const KEYS=['cinnamon-roll','cake','cupcake','donut','croissant','muffin','cheesecake','macaron','cookie','pretzel','madeleine','bun','pain-au-chocolat','bundt','tart','brownie','bread','cream-puff','eclair','palmier'];
+const RULES=[[/cheese ?cake|basque|san sebast/,'cheesecake'],[/cup ?cakes?|cake ?pops?/,'cupcake'],[/pain au|chocolate croissant|choco croissant/,'pain-au-chocolat'],[/croissant|cornetto/,'croissant'],[/cinnamon|scroll|babka/,'cinnamon-roll'],[/do(ugh)?nuts?|luqaim|lokma|loukoum|awam|zalabia|beignet/,'donut'],[/muffin|scone/,'muffin'],[/macaro/,'macaron'],[/cook(ie|y)|biscuit|ma'?amoul|shortbread|ghraybeh|barazek|snickerdoodle|gingerbread/,'cookie'],[/pretzel/,'pretzel'],[/madeleine|financier/,'madeleine'],[/[eé]clair/,'eclair'],[/cream ?puff|profiterole|choux|puffs?\b/,'cream-puff'],[/palmier|heart/,'palmier'],[/brownie|blondie|\bbars?\b|squares?\b|basbousa|harees|traybake|tiramisu|fudge|baklava/,'brownie'],[/\btarts?|tartlet|\bpies?\b|kunafa|kunafeh|knafeh|kunefe|quiche|galette|crumble/,'tart'],[/bundt|pound ?cake|gugelhupf|stollen|panettone|fruit ?cake|loaf cake|\bkek\b/,'bundt'],[/bread|sourdough|focaccia|baguette|challah|loaf|khubz|banana/,'bread'],[/\bbuns?\b|brioche|concha|ka'?ak|bagel|\brolls?\b|sfouf|fatayer|manakish|samosa|sambousa/,'bun'],[/cake|g[aâ]teau|sponge|red velvet|carrot|torte/,'cake']];
+const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const guess=t=>{const s=String(t||'').toLowerCase().trim();for(const[r,k]of RULES)if(r.test(s))return k;return 'palmier'};
+
+/* ---------- guest list: Firebase when configured, this browser only otherwise ---------- */
+const FB=window.SS_FIREBASE||{};
+const LIVE=!!(FB.apiKey&&FB.projectId);
+const SDK='https://www.gstatic.com/firebasejs/10.14.1/';
+const local={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+let rows=[],mine=null,me=null,busy=false,F=null,db=null;
+const status=(m,err)=>{$('status').textContent=m;$('status').className='status'+(err?' err':'')};
+const note=m=>{$('note').hidden=!m;$('note').textContent=m||''};
+
+const syncReply=()=>{const has=!!mine;$('replyKicker').textContent=has?'you’re on the list!':'grab an apron';$('h-reply').textContent=has?'Change your bake':'Save me a slice';$('submit').textContent=has?'Save my changes':'Add me to the table';$('decline').hidden=!has;$('toReply').textContent=has?'Change my bake':'Count me in'};
+let lastCols=0;
+const layout=()=>{
+  const box=$('shelves'),W=box.clientWidth||900,cols=Math.max(2,Math.min(6,Math.floor(W/150)));lastCols=cols;
+  const list=rows.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)),n=list.length;
+  $('tally').textContent=n?`${n} ${n===1?'baker':'bakers'} so far`:'no bakers yet';
+  $('empty').hidden=n>0;
+  const groups=[];for(let i=0;i<n;i+=cols)groups.push(list.slice(i,i+cols));
+  box.replaceChildren(...groups.map((row,si)=>{const sh=document.createElement('div');sh.className='shelf';
+    const top=document.createElement('div'),bot=document.createElement('div');top.className=bot.className='row';sh.style.setProperty('--n',row.length);
+    const line=document.createElementNS('http://www.w3.org/2000/svg','svg');line.setAttribute('aria-hidden','true');shelfLine(line,si*13);
+    for(const r of row){const img=document.createElement('img');img.src='stickers/'+(KEYS.includes(r.sticker)?r.sticker:guess(r.item))+'.webp';img.alt='';img.style.setProperty('--r',((hash(r.id)%13)-6)+'deg');const tag=document.createElement('div');tag.className='tag'+(r.id===me?' me':'');tag.textContent=r.name||'A baker';const sm=document.createElement('small');sm.textContent=r.item||'';tag.append(sm);top.append(img);bot.append(tag)}
+    sh.append(top,line,bot);return sh}));
+};
+const ro=new ResizeObserver(es=>{for(const e of es){const t=e.target;if(t.classList.contains('garland'))drawGarland(t);else if(t.classList.contains('scrib'))scribble(t);else if(t.id==='shelves'){const c=Math.max(2,Math.min(6,Math.floor((t.clientWidth||900)/150)));if(c!==lastCols)layout()}}});
+document.querySelectorAll('.garland,.scrib').forEach(el=>ro.observe(el));ro.observe($('shelves'));
+const takeRows=list=>{rows=list;const m=rows.find(r=>r.id===me);const first=mine===null&&m;mine=m||null;if(first){$('f-name').value=m.name||'';$('f-item').value=m.item||''}syncReply();layout()};
+
+const api={
+  async start(){
+    if(!LIVE){me='me';takeRows(local.get('ss-demo',[]));note('Preview mode: replies are kept in this browser only until the guest list is connected.');return}
+    const timer=setTimeout(()=>note('Still setting the table… replies may take a moment.'),10000);
+    try{
+      const [A,Au,Fs]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-firestore.js')]);F=Fs;
+      const app=A.initializeApp(FB),auth=Au.getAuth(app);
+      me=(auth.currentUser||(await Au.signInAnonymously(auth)).user).uid;
+      db=F.getFirestore(app);
+      F.onSnapshot(F.collection(db,'rsvps'),snap=>{clearTimeout(timer);note('');takeRows(snap.docs.map(d=>({id:d.id,...d.data()})))},()=>{clearTimeout(timer);note('The table could not be reached. Please refresh to try again.')});
+    }catch(e){clearTimeout(timer);$('tally').textContent='the table could not be reached';note('Please check your connection and refresh.')}
+  },
+  async save(b){
+    if(!LIVE){const all=local.get('ss-demo',[]).filter(r=>r.id!=='me');all.push({id:'me',...b});local.set('ss-demo',all);takeRows(all);return}
+    if(!db||!me)throw new Error('not ready');
+    await F.setDoc(F.doc(db,'rsvps',me),b);
+  },
+  async remove(){
+    if(!LIVE){const all=local.get('ss-demo',[]).filter(r=>r.id!=='me');local.set('ss-demo',all);takeRows(all);return}
+    await F.deleteDoc(F.doc(db,'rsvps',me));
+  }
+};
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;
+  const name=$('f-name').value.trim(),item=$('f-item').value.trim();
+  if(!name){status('Wait, who are you? Add your name.',1);$('f-name').focus();return}
+  if(!item){status('Tell us what you’re baking!',1);$('f-item').focus();return}
+  busy=true;$('submit').disabled=true;status('Setting your place…');
+  try{
+    await api.save({name,item,sticker:guess(item),createdAt:mine?.createdAt||Date.now()});
+    status('');$('thanks').hidden=false;$('thanks').textContent=`Yay, ${name}! You’re on the table.`;location.hash='table';
+  }catch(err){status('Oops, that didn’t save. Try once more?',1)}
+  finally{busy=false;$('submit').disabled=false}
+});
+$('decline').addEventListener('click',async()=>{const b=$('decline');if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Tap again to take me off the table';setTimeout(()=>{b.dataset.armed='';b.textContent='I can’t make it after all'},3500);return}
+  try{await api.remove();b.dataset.armed='';b.textContent='I can’t make it after all';$('form').reset();mine=null;syncReply();$('thanks').hidden=true;status('Taken off the table. We’ll miss you!')}catch(err){status('Hmm, that didn’t work. Try again?',1)}});
+
+syncReply();show();api.start();
+}
+</script>
+</body>
+</html>
