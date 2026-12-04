@@ -1,4 +1,4 @@
-# Sugar & Secrets
+# Sprinkles & Secrets
 
 The Madaar holiday bake share invitation: Thursday, 10 December, 3:00 pm, Bait Al-Reem.
 
@@ -8,7 +8,7 @@ The site has three pages: **Invitation → Reply → The Table**. When a guest r
 
 Without this, replies are kept only in each visitor's own browser.
 
-1. In console.firebase.google.com, click **Add project** and name it `sugar-and-secrets`. You can turn Analytics off.
+1. In console.firebase.google.com, click **Add project** and name it `sprinkles-and-secrets`. You can turn Analytics off.
 2. Open **Build → Authentication → Get started → Sign-in method** and enable **Anonymous**.
 3. Open **Build → Firestore Database → Create database** and choose production mode and a nearby location. Then go to the **Rules** tab, paste in `firestore.rules` and click **Publish**.
 4. Open **Project settings → Your apps**, click **Web (</>)** and register the app. Copy the `firebaseConfig` values into `config.js`.
