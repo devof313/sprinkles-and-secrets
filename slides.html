@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprinkles &amp; Secrets: slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,100,1;1,9..144,400..800,100,1&display=swap" rel="stylesheet">
+<style>
+/* Two presentation slides in the invite's world. --u scales everything to the screen, so it fits a laptop or a projector. */
+:root{color-scheme:dark;--berry:#9e1b32;--cream:#fff3e0;--cream2:#f6dcc4;--mint:#8fd3bd;--butter:#ffd166;--pink:#f7a8b8;--deep:#6e0f22;--u:min(1vw,1.7778vh)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--berry);overflow:hidden}
+body{color:var(--cream);font:400 calc(var(--u)*1.75)/1.45 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1}
+body.idle{cursor:none}
+.garland{position:fixed;inset:0 0 auto;width:100vw;height:21vh;pointer-events:none}
+.sprinkles{position:fixed;inset:auto 0 0;height:17vh;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg stroke-linecap='round' stroke-width='5' opacity='.6'%3E%3Cpath d='M20 30l12 -6' stroke='%23fff3e0'/%3E%3Cpath d='M120 18l4 13' stroke='%238fd3bd'/%3E%3Cpath d='M210 46l-11 -7' stroke='%23ffd166'/%3E%3Cpath d='M64 96l13 3' stroke='%23f7a8b8'/%3E%3Cpath d='M170 110l-6 12' stroke='%23fff3e0'/%3E%3Cpath d='M236 150l9 9' stroke='%238fd3bd'/%3E%3Cpath d='M30 178l2 13' stroke='%23ffd166'/%3E%3Cpath d='M110 200l12 -5' stroke='%23f7a8b8'/%3E%3Cpath d='M196 228l-12 2' stroke='%23fff3e0'/%3E%3Cpath d='M90 150l-5 -11' stroke='%23ffd166'/%3E%3C/g%3E%3C/svg%3E") left bottom/calc(var(--u)*16) repeat;-webkit-mask:linear-gradient(transparent,#000 55%);mask:linear-gradient(transparent,#000 55%)}
+.swing{animation:swing 4s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+.slide{position:fixed;inset:19vh 0 11vh;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+.slide.on{visibility:visible;opacity:1}
+.slide.on .in{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.hand{font:700 calc(var(--u)*2.9)/1.1 Caveat,cursive;color:var(--butter);margin:0}
+h1,h2{font-style:italic;font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.02em;line-height:.95;margin:calc(var(--u)*.5) 0 0;text-wrap:balance}
+h1{font-size:calc(var(--u)*9.4)}
+h2{font-size:calc(var(--u)*7.2)}
+.amp{font-family:Caveat,cursive;font-style:normal;font-weight:700;color:var(--pink);font-size:.9em;padding:0 .04em}
+.lede{margin:calc(var(--u)*1.5) 0 0;color:var(--cream2);text-wrap:balance}
+
+#s1 .in{text-align:center;width:calc(var(--u)*84)}
+#s1 .lede{max-width:36em;margin-inline:auto}
+.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*3.4);margin-top:calc(var(--u)*3)}
+.spot{position:relative;min-height:calc(var(--u)*10.6);padding:calc(var(--u)*1.2);display:flex;flex-direction:column;justify-content:center}
+.spot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.spot .hand{font-size:calc(var(--u)*2.2);color:var(--mint)}
+.spot b{font:700 calc(var(--u)*2.15)/1.15 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1}
+.spot small{font-size:calc(var(--u)*1.5);color:var(--cream2)}
+
+#s2 .in{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,46fr);gap:calc(var(--u)*3);align-items:center;width:calc(var(--u)*86)}
+.steps{list-style:none;margin:calc(var(--u)*1.8) 0 0;padding:0;display:grid;gap:calc(var(--u)*.7)}
+.steps li{display:flex;align-items:center;gap:calc(var(--u)*1.3);font-weight:600;font-size:calc(var(--u)*2)}
+.steps svg{flex:none;width:calc(var(--u)*3.2);height:calc(var(--u)*3.2)}
+#candles{display:block;width:100%;height:auto;overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.7s ease-in-out infinite alternate}
+@keyframes flicker{0%{transform:scale(1) rotate(-2deg)}40%{transform:scale(.95,1.07) rotate(2deg)}70%{transform:scale(1.04,.95) rotate(-1deg)}100%{transform:scale(.98,1.04) rotate(3deg)}}
+.slide.on .paint{animation:paint 1.5s ease-out both;animation-delay:var(--d)}
+@keyframes paint{from{stroke-dashoffset:1;fill-opacity:0}to{stroke-dashoffset:0;fill-opacity:1}}
+.paint{stroke-dasharray:1}
+
+.side{position:fixed;right:calc(10px + var(--u)*.6);top:50%;translate:0 -50%;display:grid;gap:6px;z-index:5;transition:opacity .4s}
+body.idle .side{opacity:0}
+.side button{appearance:none;width:44px;height:44px;padding:11px;border:0;background:none;color:var(--cream);cursor:pointer;opacity:.75;transition:opacity .2s,rotate .2s}
+.side button:hover{opacity:1;rotate:-6deg;color:var(--butter)}
+.side button:focus-visible{outline:2px dashed var(--butter);outline-offset:-2px;opacity:1}
+.side svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+
+/* portrait screens: let the slides stack and scroll */
+@media(max-aspect-ratio:1/1){
+  :root{--u:min(1.9vw,1.15vh)}
+  #s1 .in,#s2 .in{width:84vw}
+  .details,#s2 .in{grid-template-columns:minmax(0,1fr)}
+  .details{width:min(100%,calc(var(--u)*34));margin-inline:auto;gap:calc(var(--u)*1.4)}
+  #s1 h1{font-size:calc(var(--u)*8.4)}
+  #s2 .in{width:70vw;text-align:center}.steps{justify-content:center}
+  .side{top:auto;bottom:10px;translate:none;display:flex}
+}
+@media(prefers-reduced-motion:reduce){.swing,.flame,.slide.on .in,.slide.on .paint{animation:none}.paint{stroke-dasharray:none}}
+</style>
+</head>
+<body>
+<svg class="garland" aria-hidden="true"></svg>
+<div class="sprinkles"></div>
+
+<main>
+<section class="slide" id="s1" aria-labelledby="t1">
+  <div class="in">
+    <p class="hand">come in, come in! welcome to</p>
+    <h1 id="t1">Sprinkles <span class="amp">&amp;</span> Secrets</h1>
+    <p class="lede">We’re so happy you’re here. Grab a plate, find a cosy spot, and try a little of everything.</p>
+    <div class="details">
+      <div class="spot"><svg class="scrib" aria-hidden="true"></svg><span class="hand">when</span><b>Thursday,<br>10 December</b></div>
+      <div class="spot"><svg class="scrib" aria-hidden="true"></svg><span class="hand">what time</span><b>3:00 in the afternoon</b></div>
+      <div class="spot"><svg class="scrib" aria-hidden="true"></svg><span class="hand">where</span><b>Bait Al-Reem</b><small>Madaar office</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s2" aria-labelledby="t2">
+  <div class="in">
+    <div>
+      <p class="hand">now, pick up a brush</p>
+      <h2 id="t2">Paint a Candle</h2>
+      <p class="lede">Snowflakes, stripes, a tiny cupcake. Anything goes, and wobbly lines are welcome.</p>
+      <ol class="steps">
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 29V14q6-3 12 0V29Z" fill="#8fd3bd" stroke="#fff3e0" stroke-width="2" stroke-linejoin="round"/><path d="M16 12V9" stroke="#fff3e0" stroke-width="2"/><path d="M16 1q6 6 0 9q-6-3 0-9Z" fill="#ffd166"/></svg>Choose your candle</li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M29 3L14 18" stroke="#fff3e0" stroke-width="4" stroke-linecap="round"/><path d="M15 16q5 5-1 10q-5 4-11 2q4-2 4-6q1-7 8-6Z" fill="#f7a8b8" stroke="#fff3e0" stroke-width="1.6" stroke-linejoin="round"/></svg>Paint it your way</li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="#ffd166" stroke="#fff3e0" stroke-width="2"/><path d="M16 8.5V16l5 3.5" fill="none" stroke="#6e0f22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Let it dry before you light it</li>
+      </ol>
+    </div>
+    <svg id="candles" viewBox="0 0 620 500" role="img" aria-label="Five hand-painted candles on a shelf"></svg>
+  </div>
+</section>
+</main>
+
+<nav class="side" aria-label="Slide controls">
+  <button type="button" id="full" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullIcon"/></svg></button>
+  <button type="button" id="turn"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="turnIcon"/></svg></button>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id),f=n=>n.toFixed(1);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const wobble=pts=>pts.map(([x,y],i)=>(i?'L':'M')+f(x)+' '+f(y)).join('');
+const star=r=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.48:r;d+=(i?'L':'M')+f(q*Math.cos(a))+' '+f(q*Math.sin(a))}return d+'Z'};
+const flake=r=>{let p='';for(let i=0;i<6;i++){const a=i*Math.PI/3,c=Math.cos(a),s=Math.sin(a);p+=`M0 0L${f(r*c)} ${f(r*s)}`;for(const b of[.8,-.8])p+=`M${f(r*.55*c)} ${f(r*.55*s)}L${f(r*.55*c+r*.25*Math.cos(a+b))} ${f(r*.55*s+r*.25*Math.sin(a+b))}`}return p};
+const CANDY=['#8fd3bd','#f7a8b8','#ffd166','#fff3e0'];
+
+/* same garland as the invite, drawn at a scale that suits the screen */
+const drawGarland=svg=>{
+  const k=Math.max(.7,Math.min(svg.clientWidth/1280,innerHeight/760)),W=svg.clientWidth/k,H=svg.clientHeight/k;if(!W||!H)return;seed=3;
+  const sag=Math.min(H*.32,54),N=Math.max(5,Math.round(W/120)),yAt=x=>12+sag*(1-((x-W/2)/(W/2+30))**2);
+  const pts=[];for(let i=0;i<=60;i++){const x=-20+(W+40)*i/60;pts.push([x,yAt(x)+(rnd()-.5)*1.6])}
+  let s=`<path d="${wobble(pts)}" fill="none" stroke="#fff3e0" stroke-width="2.2" stroke-linecap="round"/>`;
+  for(let i=0;i<N;i++){
+    const x=(i+.5)*W/N+(rnd()-.5)*20,y=yAt(x),drop=18+rnd()*Math.max(8,H-y-66),c=CANDY[i%4],t=i%3,dl=f(-rnd()*4);
+    s+=`<g class="swing" style="transform-origin:${f(x)}px ${f(y)}px;animation-delay:${dl}s;animation-duration:${f(3.2+rnd()*2)}s"><path d="M${f(x)} ${f(y)}L${f(x)} ${f(y+drop)}" stroke="#fff3e0" stroke-width="1.4"/><g transform="translate(${f(x)} ${f(y+drop)})">`;
+    if(t===0)s+=`<path d="${star(19)}" transform="translate(0 18) rotate(${f((rnd()-.5)*20)})" fill="${c}" stroke="#fff3e0" stroke-width="2" stroke-linejoin="round"/>`;
+    else if(t===1){const r=15+rnd()*5;s+=`<rect x="-5" width="10" height="7" rx="2" fill="#ffd166" stroke="#fff3e0" stroke-width="1.5"/><circle cy="${f(r+6)}" r="${f(r)}" fill="${c}" stroke="#fff3e0" stroke-width="2"/><path d="M${f(-r*.85)} ${f(r+2)}Q0 ${f(r+10)} ${f(r*.85)} ${f(r+2)}M${f(-r*.9)} ${f(r+10)}Q0 ${f(r+18)} ${f(r*.9)} ${f(r+10)}" fill="none" stroke="#9e1b32" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/><circle cx="${f(-r*.35)}" cy="${f(r)}" r="${f(r*.18)}" fill="#ffffff90"/>`}
+    else s+=`<path d="${flake(16)}" transform="translate(0 16)" stroke="#fff3e0" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cy="16" r="3" fill="${c}"/>`;
+    s+='</g></g>';
+  }
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+};
+const scribs=[...document.querySelectorAll('.scrib')];
+const scribble=svg=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const n=scribs.indexOf(svg);seed=11+n*97;const ph=rnd()*6,pts=[];for(let i=0;i<=80;i++){const t=i/80*Math.PI*2*1.12+ph,j=1+.04*Math.sin(3*t+ph)+i/80*.05;pts.push([W/2+(W/2-4)*j*Math.cos(t),H/2+(H/2-2)*j*Math.sin(t)])}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=`<path d="${wobble(pts)}" fill="none" stroke="${['#ffd166','#8fd3bd','#f7a8b8'][n]}" stroke-width="${f(Math.max(2.2,W/130))}" stroke-linecap="round" stroke-linejoin="round"/>`};
+
+/* ---------- painted candles ---------- */
+const BASE=440;
+const P=(d,{s='none',w=5,fill='none',t='',delay=.5}={})=>`<path class="paint" pathLength="1" style="--d:${delay}s" d="${d}" fill="${fill}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${t?` transform="${t}"`:''}/>`;
+const dot=(x,y,r)=>`M${f(x-r)} ${f(y)}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+const candle=(x,w,h,col,art,i)=>{
+  const t=BASE-h,r=x+w,e=w*.11;
+  return `<g><path d="M${x} ${t}C${x-3} ${t+h*.4} ${x+3} ${t+h*.7} ${x} ${BASE-4}Q${x+w/2} ${BASE+e+4} ${r} ${BASE-4}C${r+3} ${t+h*.6} ${r-2} ${t+h*.3} ${r} ${t}Z" fill="${col}" stroke="#6e0f22" stroke-width="3.5" stroke-linejoin="round"/>
+  ${art(x,t,w,h,.35+i*.22)}
+  <ellipse cx="${x+w/2}" cy="${t}" rx="${w/2}" ry="${f(e)}" fill="${col}" stroke="#6e0f22" stroke-width="3.5"/>
+  <path d="M${x+w/2} ${t}q-3 -10 1 -20" stroke="#6e0f22" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g class="flame" style="animation-delay:${-i*.37}s"><path d="M${x+w/2+1} ${t-66}c20 24 21 34 14 45c-6 9 -22 9 -28 0c-7 -11 1 -24 14 -45Z" fill="#ffd166"/><path d="M${x+w/2+1} ${t-41}c9 12 9 17 5 22c-3 4 -9 4 -11 0c-3 -6 0 -11 6 -22Z" fill="#fff3e0"/></g></g>`};
+const stripes=(x,t,w,h,d)=>{let s='';const c=['#9e1b32','#f7a8b8'];for(let y=t+38,i=0;y<BASE-22;y+=34,i++)s+=P(`M${x+5} ${y}Q${x+w/2} ${y+w*.22} ${x+w-5} ${y}`,{s:c[i%2],w:i%2?6:11,delay:d+i*.1});return s};
+const flakes=(x,t,w,h,d)=>[[.5,.2,24],[.3,.45,15],[.7,.61,19],[.33,.82,20]].map(([a,b,r],i)=>P(flake(r),{s:'#9e1b32',w:4,t:`translate(${f(x+w*a)} ${f(t+h*b)}) rotate(${i*14})`,delay:d+i*.15})).join('');
+const tree=(x,t,w,h,d)=>{const c=x+w/2,b=BASE-34;return P(`M${c} ${b-92}L${c-19} ${b-60}H${c-10}L${c-30} ${b-30}H${c-15}L${c-37} ${b}H${c+37}L${c+15} ${b-30}H${c+30}L${c+10} ${b-60}H${c+19}Z`,{s:'#2f7d68',w:3,fill:'#2f7d68',delay:d})+P(`M${c} ${b}v13`,{s:'#6e0f22',w:9,delay:d+.3})+P(star(11),{s:'#e8a020',w:2,fill:'#ffd166',t:`translate(${c} ${b-97})`,delay:d+.6})+P(dot(c-9,b-40,4.5)+dot(c+11,b-18,4.5)+dot(c-15,b-13,4.5)+dot(c+3,b-64,4),{fill:'#f7a8b8',delay:d+.7})};
+const hearts=(x,t,w,h,d)=>[[.5,.2,1.25,'#9e1b32'],[.3,.45,.8,'#fff3e0'],[.7,.57,1,'#9e1b32'],[.36,.8,1.15,'#fff3e0']].map(([a,b,k,c],i)=>P('M0 13C-22 -3 -14 -17 -5 -15C-2 -14 0 -11 0 -8C0 -11 3 -14 6 -15C15 -17 22 -3 0 13Z',{s:c,w:2,fill:c,t:`translate(${f(x+w*a)} ${f(t+h*b)}) rotate(${[-8,10,-4,8][i]}) scale(${k})`,delay:d+i*.15})).join('');
+const starsArt=(x,t,w,h,d)=>P(`M${x+6} ${t+h*.3}q${w*.25} 20 ${w*.45} 0t${w*.42} 0`,{s:'#9e1b32',w:5,delay:d})+P(`M${x+6} ${BASE-26}q${w*.25} 20 ${w*.45} 0t${w*.42} 0`,{s:'#9e1b32',w:5,delay:d+.2})+P(star(25),{s:'#9e1b32',w:3,fill:'#fff3e0',t:`translate(${x+w/2} ${t+h*.6}) rotate(8)`,delay:d+.4});
+{
+  seed=21;const line=[];for(let i=0;i<=40;i++)line.push([-14+i*16.2,BASE+10+(rnd()-.5)*3]);
+  $('candles').innerHTML=
+    `<path d="${wobble(line)}M18 ${BASE+12}q-5 20 6 26M602 ${BASE+12}q5 20 -6 26" fill="none" stroke="#fff3e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`+
+    candle(18,92,235,'#fff3e0',stripes,0)+candle(126,100,330,'#8fd3bd',flakes,1)+candle(242,122,200,'#fff3e0',tree,2)+candle(380,96,290,'#f7a8b8',hearts,3)+candle(492,104,170,'#ffd166',starsArt,4);
+}
+
+/* ---------- slides ---------- */
+let cur=0;const slides=[$('s1'),$('s2')];
+const show=(i,write)=>{cur=Math.max(0,Math.min(1,i));slides.forEach((s,k)=>{s.classList.toggle('on',k===cur);s.inert=k!==cur});
+  $('turnIcon').setAttribute('d',cur?'M20 12.5Q11 11 4 12M10 5.5Q7 9.5 4 12Q7 14.500 10.500 18.500':'M4 12.5Q13 11 20 12M14 5.5Q17 9.5 20 12Q17 14.500 13.500 18.500');
+  const l=cur?'Back to the welcome slide':'Next slide';$('turn').setAttribute('aria-label',l);$('turn').title=l;
+  if(write)try{history.replaceState(null,'','#'+(cur+1))}catch(_){}};
+$('turn').addEventListener('click',()=>show(1-cur,1));
+const fromHash=()=>show(location.hash==='#2'?1:0);addEventListener('hashchange',fromHash);fromHash();
+
+/* ---------- full screen ---------- */
+const root=document.documentElement,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const canFull=!!(root.requestFullscreen||root.webkitRequestFullscreen);$('full').hidden=!canFull;
+const toggleFull=async()=>{if(!canFull)return;try{await(fsEl()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(root.requestFullscreen||root.webkitRequestFullscreen).call(root))}catch(_){}};
+const syncFull=()=>{const on=!!fsEl(),l=on?'Exit full screen':'Full screen';$('fullIcon').setAttribute('d',on?'M9 4V9H4M15 4V9H20M9 20V15H4M15 20V15H20':'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15');$('full').setAttribute('aria-label',l);$('full').title=l+' (F)';wake()};
+/* while presenting, the pointer and buttons fade away until the mouse moves */
+let timer;const wake=()=>{document.body.classList.remove('idle');clearTimeout(timer);if(fsEl())timer=setTimeout(()=>document.body.classList.add('idle'),2500)};
+$('full').addEventListener('click',e=>{toggleFull();e.currentTarget.blur()});
+for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,syncFull);
+for(const n of['pointermove','pointerdown','focusin'])addEventListener(n,wake);syncFull();
+
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='f'||e.key==='F'){toggleFull();return}
+  if((e.key===' '||e.key==='Enter')&&e.target.closest?.('button'))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();if(cur<1)show(1,1)}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();if(cur>0)show(0,1)}
+});
+let sx=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1),1)},{passive:true});
+
+const ro=new ResizeObserver(es=>{for(const{target:t}of es)t.classList.contains('garland')?drawGarland(t):scribble(t)});
+ro.observe(document.querySelector('.garland'));scribs.forEach(s=>ro.observe(s));
+}
+</script>
+</body>
+</html>
